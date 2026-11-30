@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b14">
+  <title>FreJun — India Voice &amp; Cloud Telephony Competitive Intelligence</title>
+  <meta name="description" content="A 26-company competitive intelligence dashboard on FreJun and the Indian voice, cloud telephony, CPaaS, contact-centre and AI-agent market.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="FreJun Intelligence — back to top">
+        <span class="brand-mark">FJ</span>
+        <span class="brand-name">FreJun <span>Intel</span></span>
+      </a>
+      <nav class="nav" aria-label="Dashboard sections">
+        <a class="nav-link active" href="#overview">Overview</a>
+        <a class="nav-link" href="#comparison">Comparison</a>
+        <a class="nav-link" href="#pricing">Pricing</a>
+        <a class="nav-link" href="#ai">AI depth</a>
+        <a class="nav-link" href="#capital">Capital</a>
+        <a class="nav-link" href="#threats">Threats</a>
+        <a class="nav-link" href="#playbook">Playbook</a>
+        <a class="nav-link" href="#sources">Method</a>
+      </nav>
+      <div class="topbar-actions">
+        <span class="asof">AS OF 30 NOV 2026</span>
+        <button class="btn btn-primary" id="exportAllBtn" type="button" title="Download the full 26-company dataset as CSV">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
+          Export CSV
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse" aria-hidden="true"></span> Competitive intelligence · India voice &amp; CCaaS</div>
+        <h1 id="hero-title">FreJun vs. the<br><span class="serif">Indian voice stack.</span></h1>
+        <p class="hero-deck">A 26-company field guide to the vendors, pricing, AI capability, capital and threats shaping India's cloud telephony market — built to answer one question: where can FreJun actually win?</p>
+        <div class="hero-meta">
+          <span><strong>25</strong> competitors</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span><strong>6</strong> categories</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span><strong>Nov 2026</strong> data</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span class="confidence-inline"><span class="conf-dot high"></span> High</span>
+          <span class="confidence-inline"><span class="conf-dot medium"></span> Medium</span>
+          <span class="confidence-inline"><span class="conf-dot low"></span> Low confidence</span>
+        </div>
+      </div>
+      <aside class="hero-callout" aria-label="Executive summary">
+        <div class="callout-label">The bottom line</div>
+        <p>FreJun has the best G2 score among direct peers with 50+ reviews — and the weakest balance sheet. The next 18 months are about <em>distribution and Teler</em>, not more features.</p>
+        <div class="callout-stats">
+          <div><span class="callout-num">4.7★</span><span>G2 across 91 reviews</span></div>
+          <div><span class="callout-num">200×</span><span>revenue gap to Exotel</span></div>
+          <div><span class="callout-num">₹1,349</span><span>entry seat price</span></div>
+        </div>
+        <a class="callout-link" href="#playbook">Read the strategic read <span aria-hidden="true">→</span></a>
+      </aside>
+    </section>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="section-head">
+        <div class="section-num">01</div>
+        <div>
+          <div class="section-kicker">Market context</div>
+          <h2 id="overview-title">The market is growing faster than any one vendor's distribution.</h2>
+          <p class="section-deck">India's CPaaS, UCaaS and conversational-AI markets are all compounding above 20%. The constraint is not demand — it is the number of enterprise buyers, the price of a connected minute, and the panel of vendors already inside each account.</p>
+        </div>
+        <div class="section-aside"><strong>26</strong> companies mapped<br><strong>25</strong> competitors</div>
+      </div>
+
+      <div class="kpi-grid" id="kpiStrip"></div>
+      <p class="kpi-note">* FreJun's ₹2.45 Cr is its disclosed India entity (MCA FY25); group/global revenue is not public. Revenue comparisons are directional, not like-for-like. See <a href="#sources" style="color:var(--teal)">method</a>.</p>
+
+      <div class="overview-grid">
+        <div class="panel market-panel">
+          <div class="panel-head">
+            <h3>Three markets, one buyer</h3>
+            <span>2025 → 2031/32</span>
+          </div>
+          <div class="market-cards" id="marketCards"></div>
+        </div>
+        <div class="panel unit-panel">
+          <div class="panel-head">
+            <h3>The unit economics</h3>
+            <span>₹ per connected minute</span>
+          </div>
+          <div id="unitEconomics"></div>
+          <div class="demand-wrap">
+            <div class="demand-label">The demand reality</div>
+            <div class="demand-grid" id="demandReality"></div>
+            <p class="micro-note" id="demandNote"></p>
+          </div>
+        </div>
+      </div>
+      <div class="note-strip" id="marketNotes"></div>
+    </section>
+
+    <section class="section" id="comparison" aria-labelledby="comparison-title">
+      <div class="section-head">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-kicker">The field</div>
+          <h2 id="comparison-title">25 competitors. Six postures. One comparison table.</h2>
+          <p class="section-deck">Search, filter and sort the full set on the metrics that matter: entry price, AI depth, India fit, revenue, funding, G2 satisfaction and threat to FreJun. Click any row for the full profile, sources and caveats.</p>
+        </div>
+        <div class="section-aside"><strong>14</strong> published prices<br><strong>12</strong> custom / usage</div>
+      </div>
+
+      <div class="panel table-panel">
+        <div class="table-toolbar">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input class="search-input" id="searchInput" type="search" placeholder="Search 26 companies, categories, cities…" autocomplete="off" aria-label="Search companies">
+          </div>
+          <select class="filter-select" id="categoryFilter" aria-label="Filter by category"></select>
+          <select class="filter-select" id="segmentFilter" aria-label="Filter by segment"></select>
+          <select class="filter-select" id="pricingFilter" aria-label="Filter by pricing type">
+            <option value="all">All pricing</option>
+            <option value="published">Published seat price</option>
+            <option value="custom">Custom / usage</option>
+          </select>
+          <button class="reset-btn" id="resetFilters" type="button">Reset</button>
+          <div class="toolbar-spacer"></div>
+          <span class="row-count" id="rowCount"></span>
+          <button class="btn btn-ghost btn-small" id="exportViewBtn" type="button" title="Download the current filtered and sorted view as CSV">Export view</button>
+        </div>
+        <div class="active-filters" id="activeFilters"></div>
+        <div class="table-scroll">
+          <table class="comparison" id="comparisonTable">
+            <thead>
+              <tr>
+                <th data-key="name"><button class="sort-btn" type="button" data-sort="name">Company <span class="sort-arrow"></span></button></th>
+                <th data-key="category"><button class="sort-btn" type="button" data-sort="category">Category <span class="sort-arrow"></span></button></th>
+                <th data-key="segment"><button class="sort-btn" type="button" data-sort="segment">Segment <span class="sort-arrow"></span></button></th>
+                <th data-key="price"><button class="sort-btn" type="button" data-sort="price">Entry price <span class="sort-arrow"></span></button></th>
+                <th data-key="ai"><button class="sort-btn" type="button" data-sort="ai">AI depth <span class="sort-arrow"></span></button></th>
+                <th data-key="india"><button class="sort-btn" type="button" data-sort="india">India fit <span class="sort-arrow"></span></button></th>
+                <th data-key="revenue"><button class="sort-btn" type="button" data-sort="revenue">Revenue <span class="sort-arrow"></span></button></th>
+                <th data-key="funding"><button class="sort-btn" type="button" data-sort="funding">Funding <span class="sort-arrow"></span></button></th>
+                <th data-key="g2"><button class="sort-btn" type="button" data-sort="g2">G2 <span class="sort-arrow"></span></button></th>
+                <th data-key="threatScore"><button class="sort-btn" type="button" data-sort="threatScore">Threat <span class="sort-arrow"></span></button></th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+        <div class="table-foot">
+          <span><strong>Click any row</strong> for the full profile, strengths, watchouts and source links.</span>
+          <span>Revenue in ₹ crore; funding in USD million. Private figures are estimates.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="section-head">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-kicker">Pricing</div>
+          <h2 id="pricing-title">The headline seat price is a story. The effective price is the business.</h2>
+          <p class="section-deck">Fourteen vendors publish a per-seat entry price; twelve hide behind custom or usage-based pricing. FreJun sits almost exactly at the median — its value case depends on what is bundled into the seat.</p>
+        </div>
+        <div class="section-aside"><strong>₹587–₹2,530</strong><br>published seat range</div>
+      </div>
+
+      <div class="section-grid">
+        <div class="panel chart-panel">
+          <div class="panel-head">
+            <h3>Published entry price ladder</h3>
+            <span>₹ / user / month · annual billing</span>
+          </div>
+          <div class="chart-wrap" id="priceChart"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="--sw:var(--teal)"></span> FreJun</span>
+            <span class="legend-item"><span class="legend-swatch" style="--sw:var(--blue)"></span> India telephony</span>
+            <span class="legend-item"><span class="legend-swatch" style="--sw:var(--violet)"></span> Contact centre</span>
+            <span class="legend-item"><span class="legend-swatch" style="--sw:var(--amber)"></span> Global CCaaS</span>
+            <span class="legend-note">Custom-priced vendors excluded</span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>What the price hides</h3>
+            <span>Read the fine print</span>
+          </div>
+          <div class="price-notes" id="priceNotes"></div>
+          <div class="custom-price-list" id="customPriceList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ai" aria-labelledby="ai-title">
+      <div class="section-head">
+        <div class="section-num">04</div>
+        <div>
+          <div class="section-kicker">AI depth</div>
+          <h2 id="ai-title">Everyone ships AI. Few own the model or the workflow.</h2>
+          <p class="section-deck">Transcription and summaries are now table stakes; AI voice agents are close behind. The harder question is whether a vendor owns the speech/LLM layer, the telephony rails, or just the prompt wrapper.</p>
+        </div>
+        <div class="section-aside"><strong>24 / 26</strong><br>ship some agent capability</div>
+      </div>
+
+      <div class="ai-layout">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Capability heatmap</h3>
+            <div class="segmented" id="aiViewToggle" role="group" aria-label="Heatmap rows">
+              <button class="seg-btn active" type="button" data-view="top">Top 15</button>
+              <button class="seg-btn" type="button" data-view="all">All 26</button>
+            </div>
+          </div>
+          <div class="heat-scroll" id="aiHeatmap"></div>
+          <div class="heat-legend">
+            <span class="legend-item"><span class="heat-dot l2">●</span> Strong / native</span>
+            <span class="legend-item"><span class="heat-dot l1">◐</span> Partial / add-on</span>
+            <span class="legend-item"><span class="heat-dot l0">·</span> None / not disclosed</span>
+            <span class="legend-note">Analyst scoring, 0–10 depth score</span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Where FreJun sits</h3>
+            <span>AI positioning</span>
+          </div>
+          <div class="ai-callouts" id="aiCallouts"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="capital" aria-labelledby="capital-title">
+      <div class="section-head">
+        <div class="section-num">05</div>
+        <div>
+          <div class="section-kicker">Capital</div>
+          <h2 id="capital-title">Who bought scale, who earned it — and where FreJun sits.</h2>
+          <p class="section-deck">Capital raised versus revenue, both on log scales. Bubble size is headcount. The bottom-left corner is FreJun: minimal institutional capital, small disclosed revenue, and a long way to the funded scale quadrant.</p>
+        </div>
+        <div class="section-aside"><strong>22</strong> companies plotted<br>both metrics disclosed</div>
+      </div>
+
+      <div class="section-grid">
+        <div class="panel chart-panel">
+          <div class="panel-head">
+            <h3>Capital vs. revenue</h3>
+            <span>Funding $M × revenue ₹ Cr · log</span>
+          </div>
+          <div class="chart-wrap" id="capitalChart"></div>
+          <div class="chart-legend" id="capitalLegend"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>What the map says</h3>
+            <span>Strategic read</span>
+          </div>
+          <div class="chart-readout" id="capitalReadout"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="threats" aria-labelledby="threats-title">
+      <div class="section-head">
+        <div class="section-num">06</div>
+        <div>
+          <div class="section-kicker">Threat assessment</div>
+          <h2 id="threats-title">The threat is not a feature. It is a route to the buyer.</h2>
+          <p class="section-deck">Threat combines direct overlap with FreJun's ICP, India go-to-market depth, product adjacency and commercial momentum. The top-right quadrant is where FreJun meets a competitor on the buyer's shortlist.</p>
+        </div>
+        <div class="section-aside"><strong>9.6 / 10</strong><br>highest threat: Exotel</div>
+      </div>
+
+      <div class="section-grid">
+        <div class="panel chart-panel">
+          <div class="panel-head">
+            <h3>Threat map</h3>
+            <span>India fit × threat score</span>
+          </div>
+          <div class="chart-wrap" id="threatChart"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="--sw:var(--rose)"></span> High threat</span>
+            <span class="legend-item"><span class="legend-swatch" style="--sw:var(--amber)"></span> Medium threat</span>
+            <span class="legend-item"><span class="legend-swatch" style="--sw:var(--blue)"></span> Low threat</span>
+            <span class="legend-note">FreJun excluded — it is the reference point</span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Top threats</h3>
+            <span>Ranked by score</span>
+          </div>
+          <div class="threat-list" id="threatList"></div>
+          <p class="micro-note" style="margin-top:12px">Click any threat for the full profile. Scores are analyst judgments, not vendor claims.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="playbook" aria-labelledby="playbook-title">
+      <div class="section-head">
+        <div class="section-num">07</div>
+        <div>
+          <div class="section-kicker">Strategic playbook</div>
+          <h2 id="playbook-title">Where FreJun should fight — and where it should not.</h2>
+          <p class="section-deck">Six findings from the data, translated into a 12-month action plan. The through-line: defend the SMB core with AI-included value, build a mid-market trust bridge, and make Teler a category rather than a commodity API.</p>
+        </div>
+        <div class="section-aside"><strong>6</strong> findings<br><strong>3</strong> horizons</div>
+      </div>
+
+      <div class="insight-grid" id="insightGrid"></div>
+
+      <div class="playbook-head">
+        <h3>The 12-month action plan</h3>
+        <span>Sequenced, not exhaustive</span>
+      </div>
+      <div class="action-grid" id="actionGrid"></div>
+
+      <div class="playbook-head">
+        <h3>Watchlist: adjacent threats and partners</h3>
+        <span>Not fully profiled · monitor quarterly</span>
+      </div>
+      <div class="watchlist-grid" id="watchlistGrid"></div>
+    </section>
+
+    <section class="section" id="sources" aria-labelledby="sources-title">
+      <div class="section-head">
+        <div class="section-num">08</div>
+        <div>
+          <div class="section-kicker">Method &amp; sources</div>
+          <h2 id="sources-title">How this was built, and what the numbers can bear.</h2>
+          <p class="section-deck">Every company profile has its own source links in the detail drawer. This section covers the market data, financial references and the rules used to keep estimates honest.</p>
+        </div>
+        <div class="section-aside">Compiled <strong>30 Nov 2026</strong><br>USD/INR <strong>₹85</strong></div>
+      </div>
+
+      <div class="sources-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Methodology</h3>
+            <span>Read before quoting</span>
+          </div>
+          <ol class="method-list" id="methodology"></ol>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Key sources</h3>
+            <span>Public links</span>
+          </div>
+          <div class="source-groups" id="sourceGroups"></div>
+        </div>
+      </div>
+      <div class="disclaimer" id="disclaimer"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>FreJun Intel</strong> · India voice, cloud telephony &amp; AI competitive landscape · 30 November 2026</span>
+      <div class="footer-links">
+        <a href="#comparison">Comparison</a>
+        <a href="#playbook">Playbook</a>
+        <a href="#sources">Method</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-id">
+        <span class="company-mark" id="drawerMark" aria-hidden="true">FJ</span>
+        <div>
+          <div class="drawer-cat" id="drawerCategory"></div>
+          <h2 id="drawerTitle">Company</h2>
+          <div class="drawer-hq" id="drawerHq"></div>
+        </div>
+      </div>
+      <button class="icon-btn" id="drawerClose" type="button" aria-label="Close company profile">×</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

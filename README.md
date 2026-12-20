@@ -2,6 +2,8 @@
 
 A static, interactive competitive-landscape dashboard covering FreJun and 25 India-market competitors across six categories. No build step or CDN is required.
 
+**Live dashboard:** <https://irfanwani.github.io/frejun-market-dashboard/>
+
 ## Open it
 
 Double-click `index.html`, or run a local server from this folder:
